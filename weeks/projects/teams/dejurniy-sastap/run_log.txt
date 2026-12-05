@@ -1,0 +1,27 @@
+QUESTION   Does the G1's straight arm point AT a ball it found with its head camera, or only parallel to it, and does the ball's pixel size as a distance fix it?
+PREDICTION Twin: misses by ~0.2 m at every distance (never hits), ~11 deg at 1 m, ~4 deg at 3 m. Ours: under 3 deg at every distance 0.8-3 m, hits every time.
+CHECK RULE PASS if, in every scene and at every distance <= 1.5 m, ours misses by at least 3 deg less than the twin
+
+  0.8 m done (15 s)
+  1.0 m done (29 s)
+  1.25 m done (44 s)
+  1.5 m done (58 s)
+  2.0 m done (72 s)
+  2.5 m done (80 s)
+  3.0 m done (81 s)
+wrote /home/claude/team/results.csv: 84 rows, 4 scenes per cell, 81 s
+runs where the robot fell: 0
+
+distance |          yours           |           twin           |          oracle         
+       m |  err mean/max deg  hits  |  err mean/max deg  hits  |  err mean/max deg  hits 
+    0.80 |      2.7 /  3.1    4/4   |     14.7 / 15.7    0/4   |      4.0 /  4.2    4/4  
+    1.00 |      2.7 /  3.1    4/4   |     12.5 / 13.4    0/4   |      3.8 /  4.0    4/4  
+    1.25 |      3.3 /  3.7    4/4   |     10.8 / 11.3    0/4   |      3.7 /  3.9    4/4  
+    1.50 |      4.0 /  4.7    4/4   |      9.3 /  9.7    0/4   |      3.7 /  3.8    4/4  
+    2.00 |      3.6 /  5.0    3/4   |      8.2 /  8.7    0/4   |      3.6 /  3.7    4/4  
+    2.50 |      2.9 /  3.7    1/2   |      7.3 /  7.4    0/2   |      3.8 /  4.2    1/4  
+    3.00 |            -             |            -             |      4.3 /  5.5    0/4  
+
+distance from the ball's width: error -4 % .. +61 %
+
+CHECK PASS: PASS if, in every scene and at every distance <= 1.5 m, ours misses by at least 3 deg less than the twin -- smallest gap 4.8 deg (scene 0, 1.5 m)
